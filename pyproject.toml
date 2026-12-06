@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.26,<1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-slfguardian"
+version = "0.1.0"
+description = "SLF Guardian security-check tools for LangChain agents"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "SLF Guardian", email = "team@slfguardian.com" }]
+keywords = ["langchain", "security", "agent-tools", "slf-guardian"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "httpx>=0.27,<1",
+  "langchain-core>=0.3.75",
+]
+
+[project.optional-dependencies]
+crewai = ["crewai>=1.0,<2"]
+test = [
+  "build>=1,<2",
+  "langchain>=0.3.27,<1.0",
+  "langchain-groq>=0.3.8,<1.0",
+  "langchain-tests>=0.3.20,<1.0",
+  "pytest>=8,<9",
+  "pytest-asyncio>=0.23,<1",
+  "twine>=6,<8",
+]
+
+[project.urls]
+Homepage = "https://slfguardian.com/api"
+Repository = "https://github.com/slfguardian/langchain-slfguardian"
+Issues = "https://github.com/slfguardian/langchain-slfguardian/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langchain_slfguardian"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["live: calls the production SLF Guardian API"]
