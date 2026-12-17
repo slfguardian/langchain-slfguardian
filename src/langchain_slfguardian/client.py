@@ -12,8 +12,8 @@ import httpx
 
 DEFAULT_BASE_URL = "https://slfguardian.com"
 FREE_KEY_HELP = (
-    "The free API key includes 50 calls. If it is exhausted, see "
-    "https://slfguardian.com/pricing for top-up options, or create a new no-signup "
+    "The free API key includes 500 checks per month. If it is exhausted, see "
+    "https://slfguardian.com/api for top-up options, or create a new no-signup "
     "key with POST https://slfguardian.com/v1/keys and an empty JSON body."
 )
 _key_futures = {}  # type: Dict[str, concurrent.futures.Future]

@@ -76,7 +76,7 @@ def test_http_errors_are_returned_as_non_pass_results(monkeypatch):
     assert result["ok"] is False
     assert result["error"] == "credits exhausted"
     assert result["status"] == 402
-    assert "https://slfguardian.com/pricing" in result["help"]
+    assert "https://slfguardian.com/api" in result["help"]
 
 
 @pytest.mark.asyncio
