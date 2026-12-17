@@ -4,11 +4,13 @@ Use SLF Guardian's six pre-action security checks as LangChain tools. The tools 
 
 ## Install
 
+The package is not published on PyPI. Install it from GitHub:
+
 ```sh
-pip install langchain-slfguardian
+pip install git+https://github.com/slfguardian/langchain-slfguardian
 ```
 
-Set `SLF_GUARDIAN_API_KEY` in the agent process, or pass `api_key` to the client, tool, or toolkit. A no-signup key provides 50 calls:
+Set `SLF_GUARDIAN_API_KEY` in the agent process, or pass `api_key` to the client, tool, or toolkit. A free key, created without signup, includes 500 checks per month:
 
 ```sh
 curl -X POST https://slfguardian.com/v1/keys \
@@ -40,14 +42,14 @@ result = tool.invoke({"ecosystem": "npm", "name": "zod"})
 
 | Tool | API check | Price per call |
 | --- | --- | ---: |
-| `SLFGuardianPackageCheck` | npm or PyPI package safety | $0.02 |
+| `SLFGuardianPackageCheck` | npm or PyPI package safety | $0.005 |
 | `SLFGuardianDomainCheck` | domain trust and DNS | $0.01 |
 | `SLFGuardianCommandCheck` | shell or SQL command risk | $0.01 |
 | `SLFGuardianPromptInjectionCheck` | prompt-injection indicators | $0.01 |
 | `SLFGuardianCodeAudit` | static source audit | $0.05 |
-| `SLFGuardianSiteScan` | passive website scan | $0.10 |
+| `SLFGuardianSiteScan` | passive website scan | $0.02 |
 
-Prices are in USDC on Base for successful paid calls. New API keys include 50 free calls; see [pricing](https://slfguardian.com/pricing) for top-up options.
+Prices are x402 pay-per-call prices in USDC on Base for successful paid calls. Free API keys include 500 checks per month; with a key, extra checks cost 0.01 USD each. See [API plans and limits](https://slfguardian.com/api).
 
 `SLFGuardianClient` provides synchronous methods and `a`-prefixed async methods for all six endpoints.
 
@@ -56,7 +58,7 @@ Prices are in USDC on Base for successful paid calls. New API keys include 50 fr
 Install the optional integration and add its tools to a CrewAI agent:
 
 ```sh
-pip install "langchain-slfguardian[crewai]"
+pip install "langchain-slfguardian[crewai] @ git+https://github.com/slfguardian/langchain-slfguardian"
 ```
 
 ```python
