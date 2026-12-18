@@ -4,7 +4,13 @@ Use SLF Guardian's six pre-action security checks as LangChain tools. The tools 
 
 ## Install
 
-The package is not published on PyPI. Install it from GitHub:
+Install from PyPI:
+
+```sh
+pip install langchain-slfguardian
+```
+
+Or install from GitHub:
 
 ```sh
 pip install git+https://github.com/slfguardian/langchain-slfguardian
@@ -49,7 +55,7 @@ result = tool.invoke({"ecosystem": "npm", "name": "zod"})
 | `SLFGuardianCodeAudit` | static source audit | $0.05 |
 | `SLFGuardianSiteScan` | passive website scan | $0.02 |
 
-Prices are x402 pay-per-call prices in USDC on Base for successful paid calls. Free API keys include 500 checks per month; monthly card plans via Polar are Starter ($9/month, 2,000 checks — [subscribe](https://buy.polar.sh/polar_cl_HrAM4nYxKI1GIO4cCxioS6yPQVaPfHAQ2UNGB4P5xaC)) and Team ($19/month, 10,000 checks — [subscribe](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc)), or extra checks at 0.01 USD each prepaid. One key works across the Security API, MCP server and [Package Guard](https://slfguardian.com/package-guard). See [API plans and limits](https://slfguardian.com/api).
+Prices are x402 pay-per-call prices in USDC on Base for successful paid calls. Free API keys include 500 checks per month; monthly card plans via Polar are Starter ($9/month, 2,000 checks — [subscribe](https://buy.polar.sh/polar_cl_HrAM4nYxKI1GIO4cCxioS6yPQVaPfHAQ2UNGB4P5xaC)) and Team ($19/month, 10,000 checks — [subscribe](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc)), or extra checks at 0.01 USD each prepaid. One key can be used with the Security API, MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks. See [API plans and limits](https://slfguardian.com/api).
 
 `SLFGuardianClient` provides synchronous methods and `a`-prefixed async methods for all six endpoints.
 
