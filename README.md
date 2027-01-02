@@ -55,7 +55,7 @@ result = tool.invoke({"ecosystem": "npm", "name": "zod"})
 | `SLFGuardianCodeAudit` | static source audit | $0.05 |
 | `SLFGuardianSiteScan` | passive website scan | $0.02 |
 
-Free API keys include 500 checks per month; monthly card plans via Polar are Starter ($9/month, 2,000 checks — [subscribe](https://buy.polar.sh/polar_cl_ebeojkhDpqjxXZOnF7uNKwlxKSQQcgJUONiQ848HWNt)) and Team ($19/month, 10,000 checks — [subscribe](https://buy.polar.sh/polar_cl_H8KA293QZ5wlX51nyX4T6R9oLtWv5b1W7jsj00MHm0x)), or extra checks at 0.01 USD each prepaid. One key can be used with the Security API, MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks. See [API plans and limits](https://slfguardian.com/api).
+Free API keys include 500 checks per month; monthly card plans via Polar are Starter ($9/month, 2,000 checks — [subscribe](https://slfguardian.com/package-guard/checkout/starter)) and Team ($19/month, 10,000 checks — [subscribe](https://slfguardian.com/package-guard/checkout/team)), or extra checks at 0.01 USD each prepaid. One key can be used with the Security API, MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks. See [API plans and limits](https://slfguardian.com/api).
 
 `SLFGuardianClient` provides synchronous methods and `a`-prefixed async methods for all six endpoints.
 
